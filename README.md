@@ -2,6 +2,18 @@
 
 Connect [Revnu](https://revnu.com), your AI growth hire, to n8n workflows.
 
+## Install on self-hosted n8n
+
+Install the release archive in your n8n nodes directory, then restart n8n:
+
+```sh
+mkdir -p ~/.n8n/nodes
+cd ~/.n8n/nodes
+npm install https://github.com/revnu-app/n8n-nodes-revnu/releases/download/v0.1.0/n8n-nodes-revnu-0.1.0.tgz
+```
+
+If you configured a different n8n user directory, use that directory instead. Installation through n8n Cloud awaits npm publication and community-node verification.
+
 ## Connect your account
 
 1. In Revnu, open **Settings → Developers** and create a personal API token.
@@ -50,7 +62,7 @@ The package uses declarative n8n routing and has no runtime dependencies. `npm r
 
 ## Publish
 
-The GitHub Actions workflow publishes version tags such as `v0.1.0` with npm provenance. Configure npm trusted publishing for repository `revnu-app/n8n-nodes-revnu` and workflow `publish.yml` before tagging a release. The npm package must be published before it can be submitted through the [n8n Creator Portal](https://creators.n8n.io/nodes).
+The manually triggered GitHub Actions Publish workflow publishes the version on `main` with npm provenance. Configure npm trusted publishing for repository `revnu-app/n8n-nodes-revnu` and workflow `publish.yml` before running it. The npm package must be published before it can be submitted through the [n8n Creator Portal](https://creators.n8n.io/nodes).
 
 This package is not yet listed or verified in the n8n directory.
 
