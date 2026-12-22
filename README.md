@@ -12,7 +12,7 @@ cd ~/.n8n/nodes
 npm install https://github.com/revnu-app/n8n-nodes-revnu/releases/download/v0.1.0/n8n-nodes-revnu-0.1.0.tgz
 ```
 
-If you configured a different n8n user directory, use that directory instead. Installation through n8n Cloud awaits npm publication and community-node verification.
+If you configured a different n8n user directory, use that directory instead. The package is also on npm as [`n8n-nodes-revnu`](https://www.npmjs.com/package/n8n-nodes-revnu). Installation through n8n Cloud awaits community-node verification.
 
 ## Connect your account
 
@@ -62,7 +62,9 @@ The package uses declarative n8n routing and has no runtime dependencies. `npm r
 
 ## Publish
 
-The manually triggered GitHub Actions Publish workflow publishes the version on `main` with npm provenance. Configure npm trusted publishing for repository `revnu-app/n8n-nodes-revnu` and workflow `publish.yml` before running it. The npm package must be published before it can be submitted through the [n8n Creator Portal](https://creators.n8n.io/nodes).
+The manually triggered GitHub Actions Publish workflow publishes the version on `main` with npm provenance. It uses npm trusted publishing, so there is no token: the npm package settings must name repository `revnu-app/n8n-nodes-revnu` and workflow `publish.yml`, with `npm publish` allowed, or the run fails to authenticate. Bump the version first; npm refuses a version it already has.
+
+npm can take a few minutes to serve a new version after the run passes. Submit new nodes through the [n8n Creator Portal](https://creators.n8n.io/nodes).
 
 This package is not yet listed or verified in the n8n directory.
 
